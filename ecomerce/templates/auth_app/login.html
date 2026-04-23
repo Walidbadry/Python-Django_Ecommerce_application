@@ -1,0 +1,128 @@
+{% extends 'partials/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- Login Section Start -->
+<div class="container-fluid py-5">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-6 col-md-8">
+                <!-- Heading similar to registration page -->
+                <div class="mx-auto text-center mb-5">
+                    <h4 class="text-primary mb-4 border-bottom border-primary border-2 d-inline-block p-2 title-border-radius wow fadeInUp" data-wow-delay="0.1s">
+                        Welcome Back
+                    </h4>
+                    <p class="mb-0 wow fadeInUp" data-wow-delay="0.2s">
+                        Login to access your account, track orders, and enjoy personalized offers.
+                    </p>
+                </div>
+
+                <!-- Display messages -->
+                {% if messages %}
+                    <div class="text-center mb-4 wow fadeInUp" data-wow-delay="0.2s">
+                        {% for message in messages %}
+                            <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show" role="alert">
+                                <strong>
+                                    {% if message.tags == 'error' %}
+                                        <i class="fas fa-exclamation-triangle me-2"></i>
+                                    {% elif message.tags == 'success' %}
+                                        <i class="fas fa-check-circle me-2"></i>
+                                    {% else %}
+                                        <i class="fas fa-info-circle me-2"></i>
+                                    {% endif %}
+                                    {{ message }}
+                                </strong>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <!-- Login Card -->
+                <div class="card border-0 shadow wow fadeInUp" data-wow-delay="0.3s">
+                    <div class="card-body p-5">
+                        <form method="POST" action="{% url 'login' %}">
+                            {% csrf_token %}
+
+                            <!-- Email Field -->
+                            <div class="mb-4">
+                                <label for="id_email" class="form-label text-secondary fw-semibold mb-2">
+                                    <i class="fas fa-envelope me-2 text-primary"></i>Email Address
+                                </label>
+                                <input type="email" 
+                                       name="email" 
+                                       id="id_email" 
+                                       class="form-control form-control-lg rounded-pill border-2 px-4 py-3 bg-light" 
+                                       placeholder="Enter your email address" 
+                                       required 
+                                       autofocus>
+                            </div>
+
+                            <!-- Password Field -->
+                            <div class="mb-4">
+                                <label for="id_password" class="form-label text-secondary fw-semibold mb-2">
+                                    <i class="fas fa-lock me-2 text-primary"></i>Password
+                                </label>
+                                <input type="password" 
+                                       name="password" 
+                                       id="id_password" 
+                                       class="form-control form-control-lg rounded-pill border-2 px-4 py-3 bg-light" 
+                                       placeholder="Enter your password" 
+                                       required>
+                            </div>
+
+                            <!-- Remember Me & Forgot Password Row -->
+                            <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="remember_me" id="remember_me">
+                                    <label class="form-check-label text-muted" for="remember_me">
+                                        <i class="fas fa-check-circle me-1"></i>Remember me
+                                    </label>
+                                </div>
+                                <a href="" class="text-primary text-decoration-none small fw-semibold">
+                                    <i class="fas fa-key me-1"></i>Forgot Password?
+                                </a>
+                            </div>
+
+                            <!-- Login Button -->
+                            <div class="d-grid gap-2 mt-4">
+                                <button type="submit" class="btn btn-primary rounded-pill py-3 px-5 shadow-sm">
+                                    <i class="fas fa-sign-in-alt me-2"></i> Login
+                                </button>
+                            </div>
+
+                            <!-- Register Link -->
+                            <div class="text-center mt-4">
+                                <p class="mb-0 text-muted">Don't have an account? 
+                                    <a href="{% url 'register' %}" class="text-primary fw-bold text-decoration-none">
+                                        Create Account <i class="fas fa-arrow-right ms-1"></i>
+                                    </a>
+                                </p>
+                            </div>
+                        </form>
+
+                        <!-- Social Login Separator -->
+                        <div class="position-relative my-4">
+                            <hr>
+                            <span class="position-absolute top-50 start-50 translate-middle bg-white px-3 text-muted small">OR</span>
+                        </div>
+                        
+                        <!-- Social Login Buttons -->
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-outline-secondary rounded-pill py-2" type="button">
+                                <i class="fab fa-google me-2 text-danger"></i> Continue with Google
+                            </button>
+                            <button class="btn btn-outline-secondary rounded-pill py-2" type="button">
+                                <i class="fab fa-facebook-f me-2 text-primary"></i> Continue with Facebook
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Login Section End -->
+
+{% endblock content %}

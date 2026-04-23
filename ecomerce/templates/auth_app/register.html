@@ -1,0 +1,89 @@
+{% extends 'partials/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- Register Section Start -->
+<div class="container-fluid py-5">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-6 col-md-8">
+                <!-- Heading similar to "Our Products" or "Bestseller Products" -->
+                <div class="mx-auto text-center mb-5">
+                    <h4 class="text-primary mb-4 border-bottom border-primary border-2 d-inline-block p-2 title-border-radius wow fadeInUp" data-wow-delay="0.1s">
+                        Create Account
+                    </h4>
+                    <p class="mb-0 wow fadeInUp" data-wow-delay="0.2s">
+                        Join us today and get access to exclusive deals and a smooth shopping experience.
+                    </p>
+                </div>
+                <div class="text-center mb-4 wow fadeInUp" data-wow-delay="0.2s">
+                    {% if form.errors %}
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            <strong><i class="fas fa-exclamation-triangle me-2"></i> Please correct the following errors:</strong>
+                            <ul class="mb-0 mt-2 text-start">
+                                {% for field in form %}
+                                    {% for error in field.errors %}
+                                        <li>{{ field.label }}: {{ error }}</li>
+                                    {% endfor %}
+                                {% endfor %}
+                                {% for error in form.non_field_errors %}
+                                    <li>{{ error }}</li>
+                                {% endfor %}
+                            </ul>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    {% endif %}
+                </div>
+                                
+
+          
+
+                <!-- Registration Card -->
+
+                <div class="card border-0 shadow wow fadeInUp" data-wow-delay="0.3s">
+                    <div class="card-body p-5">
+                        <form method="POST" action="">
+                            {% csrf_token %}
+
+                            <!-- Username Field -->
+                            <div class="mb-4">
+                             {{form.username}}
+                            </div>
+                            
+                            <div class="mb-4">
+                             {{form.email}}
+                            </div>
+                            
+                            <div class="mb-4">
+                             {{form.password1}}
+                            </div>
+                            
+                            <div class="mb-4">
+                             {{form.password2}}
+                            </div>
+                          
+
+                            <!-- Register Button -->
+                            <div class="d-grid gap-2 mt-5">
+                                <button type="submit" class="btn btn-primary rounded-pill py-3 px-5">
+                                    <i class="fas fa-user-plus me-2"></i> Register
+                                </button>
+                            </div>
+
+                            <!-- Login Link -->
+                            <div class="text-center mt-4">
+                                <p class="mb-0">Already have an account? 
+                                    <a href="" class="text-primary fw-bold text-decoration-none">Login here</a>
+                                </p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Register Section End -->
+
+{% endblock content %}
